@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Core | Systems Protocol</title>
+    <!-- Google Fonts: Exo 2 and Inter for futuristic tech aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="glow-overlay"></div>
+
+    <div class="system-container">
+        <!-- LEFT ZONE: User Environment (Login / Register toggle) -->
+        <div class="zone" id="user-zone">
+            
+            <div id="user-alert-container"></div>
+
+            <!-- User Login Form -->
+            <div id="view-user-login" class="form-view active">
+                <div class="zone-header">
+                    <h2>Personnel Access</h2>
+                    <p>Standard User Identification</p>
+                </div>
+                <form id="form-user-login">
+                    <div class="input-group">
+                        <label>Identity (Username or Email)</label>
+                        <input type="text" name="identifier" required autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="input-group">
+                        <label>Authorization Code</label>
+                        <div class="password-wrap">
+                            <input type="password" name="password" required>
+                            <i data-lucide="eye" class="eye-toggle"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="action-btn">Initialize Connection</button>
+                    
+                    <a class="switch-link" data-target="view-user-register">Have no account, click to Register</a>
+                </form>
+            </div>
+
+            <!-- User Registration Form -->
+            <div id="view-user-register" class="form-view">
+                <div class="zone-header">
+                    <h2>New Personnel</h2>
+                    <p>Registration & Clearance Request</p>
+                </div>
+                <form id="form-user-register">
+                    <div class="input-group row">
+                        <div>
+                            <label>Username</label>
+                            <input type="text" name="username" required autocomplete="off">
+                        </div>
+                        <div>
+                            <label>Full Name</label>
+                            <input type="text" name="fullname" required autocomplete="off">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Gmail ID</label>
+                        <input type="email" name="email" required pattern=".*@gmail\.com$" title="Only Gmail allowed by protocol">
+                    </div>
+
+                    <div class="input-group row">
+                        <div>
+                            <label>Phone Number</label>
+                            <input type="text" name="phone" required>
+                        </div>
+                        <div>
+                            <label>Age</label>
+                            <input type="number" name="age" required min="18">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Enter Password</label>
+                        <div class="password-wrap">
+                            <input type="password" name="password" id="reg-pwd-1" required>
+                            <i data-lucide="eye" class="eye-toggle"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Re-enter Password</label>
+                        <div class="password-wrap">
+                            <input type="password" name="password_confirm" id="reg-pwd-2" required>
+                            <i data-lucide="eye" class="eye-toggle"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="action-btn">Transmit Registration</button>
+                    
+                    <a class="switch-link" data-target="view-user-login">Return to Personnel Access</a>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- RIGHT ZONE: Administrator Environment -->
+        <div class="zone" id="admin-zone">
+            
+            <div id="admin-alert-container"></div>
+
+            <div class="form-view active">
+                <div class="zone-header">
+                    <h2 style="text-shadow: 0 0 10px var(--neon-error);">System Override</h2>
+                    <p style="color: var(--neon-error);">Administrator Access Only</p>
+                </div>
+                
+                <form id="form-admin-login">
+                    <div class="input-group">
+                        <label>Security Clearance Level</label>
+                        <select name="role" required>
+                            <option value="" disabled selected>Select clearance...</option>
+                            <option value="super_admin">Super Admin (Level 5)</option>
+                            <option value="sub_admin">Sub Admin (Level 4)</option>
+                            <option value="team_leader">Team Leader (Level 3)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Admin ID (Email)</label>
+                        <input type="email" name="identifier" required autocomplete="off" spellcheck="false" placeholder="subhambusiness566@gmail.com">
+                    </div>
+
+                    <div class="input-group" id="admin-password-group">
+                        <label>Master Override Code</label>
+                        <div class="password-wrap">
+                            <input type="password" name="password" id="admin-pwd">
+                            <i data-lucide="eye" class="eye-toggle"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="face-scanner-group" style="display: none; text-align: center;">
+                        <label style="color: var(--neon-cyan);" id="scanner-status">Biometric Scanner Inactive</label>
+                        <div style="position: relative; width: 120px; height: 120px; border: 2px solid var(--neon-cyan); margin: 10px auto; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);">
+                            <i data-lucide="camera-off" id="camera-icon" style="color: var(--neon-cyan); width: 40px; height: 40px; position: absolute; z-index: 2;"></i>
+                            <video id="webcam-feed" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; display: none; position: absolute; z-index: 1;"></video>
+                            <div id="scan-laser" style="position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--neon-error); box-shadow: 0 0 10px var(--neon-error); z-index: 3; display: none; animation: scanAnim 2s infinite linear;"></div>
+                        </div>
+                        <p style="font-size: 11px; color: var(--text-muted); margin-top: 5px; cursor: pointer;" id="face-scan-fail-btn">Scanner Failed? Use Fallback Phrase.</p>
+                    </div>
+
+                    <div class="input-group" id="security-phrase-group" style="display: none;">
+                        <label style="color: var(--neon-error);">Security Phrase Backup</label>
+                        <div class="password-wrap">
+                            <input type="password" name="security_phrase" id="admin-phrase" placeholder="Enter backup phrase">
+                            <i data-lucide="eye" class="eye-toggle"></i>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button type="button" id="toggle-face-scan" class="action-btn" style="flex: 1; border-color: var(--neon-cyan); color: var(--neon-cyan); margin-top: 0;">
+                            <i data-lucide="scan-face" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 5px;"></i> Face Scan
+                        </button>
+                        <button type="button" id="toggle-password-mode" class="action-btn" style="flex: 1; border-color: var(--text-muted); color: var(--text-muted); margin-top: 0; display: none;">
+                            Use Password
+                        </button>
+                    </div>
+
+                    <button type="submit" class="action-btn admin-btn">Engage Override</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

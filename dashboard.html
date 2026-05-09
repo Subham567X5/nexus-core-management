@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Core | Production Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i data-lucide="film" class="logo-icon"></i>
+            <h2>NEXUS CORE</h2>
+            <p>Studio Management System</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-view="view-main"><i data-lucide="layout-dashboard"></i> Main Dashboard</a>
+            
+            <div class="menu-section">WORK AREA</div>
+            <a href="#" class="menu-item" id="btn-work-update"><i data-lucide="upload-cloud"></i> Work Update Panel</a>
+            <a href="#" class="menu-item"><i data-lucide="check-square"></i> My Assigned Tasks</a>
+            <a href="#" class="menu-item"><i data-lucide="message-square"></i> Team Collaboration</a>
+
+            <div class="menu-section">DEPARTMENTS</div>
+            
+            <div class="menu-dropdown">
+                <a href="#" class="menu-item dropdown-toggle"><i data-lucide="book-open"></i> Pre-Production <i data-lucide="chevron-down" class="chevron"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Story Development</a>
+                    <a href="#">Storyboarding</a>
+                    <a href="#">Concept Art</a>
+                    <a href="#">Character Design</a>
+                    <a href="#">Research & Development</a>
+                    <a href="#">Voice Planning</a>
+                </div>
+            </div>
+
+            <div class="menu-dropdown">
+                <a href="#" class="menu-item dropdown-toggle"><i data-lucide="box"></i> 3D Production <i data-lucide="chevron-down" class="chevron"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">3D Modeling</a>
+                    <a href="#">Texturing</a>
+                    <a href="#">Rigging</a>
+                    <a href="#">Animation</a>
+                    <a href="#">Motion Capture</a>
+                    <a href="#">Environment</a>
+                    <a href="#">Lighting</a>
+                    <a href="#">Camera & Cinematic</a>
+                    <a href="#">Simulation</a>
+                    <a href="#">VFX</a>
+                    <a href="#">Rendering</a>
+                </div>
+            </div>
+
+            <div class="menu-dropdown">
+                <a href="#" class="menu-item dropdown-toggle"><i data-lucide="user-check"></i> Live Acting <i data-lucide="chevron-down" class="chevron"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Live Acting Team</a>
+                </div>
+            </div>
+
+            <div class="menu-dropdown">
+                <a href="#" class="menu-item dropdown-toggle"><i data-lucide="scissors"></i> Post-Production <i data-lucide="chevron-down" class="chevron"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Compositing</a>
+                    <a href="#">Video Editing</a>
+                    <a href="#">Color Grading</a>
+                </div>
+            </div>
+
+            <div class="menu-dropdown">
+                <a href="#" class="menu-item dropdown-toggle"><i data-lucide="music"></i> Audio & Sound <i data-lucide="chevron-down" class="chevron"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Sound Design</a>
+                    <a href="#">Background Music</a>
+                    <a href="#">Voice Acting</a>
+                    <a href="#">Singing Team</a>
+                    <a href="#">Music Production</a>
+                    <a href="#">Lyrics Writing</a>
+                    <a href="#">Mixing & Mastering</a>
+                    <a href="#">SFX & Foley</a>
+                    <a href="#">Ambient & Spatial Audio</a>
+                    <a href="#">Voice FX & Cleanup</a>
+                    <a href="#">Final Mastering</a>
+                </div>
+            </div>
+
+            <div class="menu-section">ADMINISTRATION</div>
+            <a href="#" class="menu-item security-btn" id="btn-cybersecurity"><i data-lucide="shield-alert"></i> Cybersecurity Logs</a>
+            <a href="#" class="menu-item admin-btn" id="btn-member-control"><i data-lucide="users-round"></i> Member Control</a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar"><i data-lucide="user"></i></div>
+                <div class="details">
+                    <span class="name">Subham</span>
+                    <span class="role">SUPER ADMIN</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='index.html'"><i data-lucide="log-out"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search productions, tasks, or users...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn"><i data-lucide="bell"></i><span class="badge">3</span></button>
+            </div>
+        </header>
+
+        <div class="dashboard-wrapper">
+            
+            <div class="welcome-banner">
+                <div>
+                    <h1>Welcome to Nexus Core Command</h1>
+                    <p>System operating at optimal efficiency. Security measures active.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="action-btn primary" id="btn-new-prod"><i data-lucide="plus"></i> New Production</button>
+                    <button class="action-btn" id="btn-new-team" style="border-color: var(--neon-warning); color: var(--neon-warning);"><i data-lucide="users"></i> New Team</button>
+                    <button class="action-btn" id="btn-assign-role" style="border-color: var(--neon-error); color: var(--neon-error);"><i data-lucide="shield-plus"></i> Assign Roles</button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="users"></i></div>
+                    <div class="stat-details"><h3>Registered Members</h3><p class="value">1</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="clapperboard"></i></div>
+                    <div class="stat-details"><h3>Active Productions</h3><p class="value">0</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="upload-cloud"></i></div>
+                    <div class="stat-details"><h3>Total Uploads</h3><p class="value">0</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="shield"></i></div>
+                    <div class="stat-details"><h3>Threats Blocked</h3><p class="value" style="color: var(--neon-success);">0</p></div>
+                </div>
+            </div>
+
+            <!-- Production Progress & Recent Works -->
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Production Progress</h3>
+                        <button class="text-btn">View All</button>
+                    </div>
+                    <div class="progress-list">
+                        <p style="color: var(--text-muted); font-size: 13px;">No active productions. Click "New Production" to begin.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Work Submissions</h3>
+                        <button class="text-btn">Review Uploads</button>
+                    </div>
+                    <div class="submission-list">
+                        <p style="color: var(--text-muted); font-size: 13px;">No recent submissions. Your teams have not uploaded any work yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals Overlay Container -->
+    
+    <!-- 1. Work Update Panel Modal -->
+    <div id="modal-work-update" class="modal-overlay">
+        <div class="modal-content" style="width: 500px;">
+            <div class="modal-header">
+                <h2>Submit Work Update</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-work-update">
+                <input type="hidden" name="action" value="submit_work">
+                <div class="input-group">
+                    <label>Task Title</label>
+                    <input type="text" name="task_title" required placeholder="e.g. Hero Character Rigging">
+                </div>
+                <div class="input-group">
+                    <label>Work Description</label>
+                    <textarea name="description" rows="3" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Progress Percentage (0-100)</label>
+                    <input type="number" name="progress" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>Upload File (Must match team allowed extensions)</label>
+                    <input type="file" name="work_file" required style="padding: 5px;">
+                </div>
+                <button type="submit" class="action-btn">Submit Work for Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Member Approval Panel Modal -->
+    <div id="modal-member-control" class="modal-overlay">
+        <div class="modal-content" style="width: 600px;">
+            <div class="modal-header">
+                <h2 style="color: var(--neon-warning);">Member Access Control</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div style="max-height: 400px; overflow-y: auto;">
+                <table style="width: 100%; text-align: left; border-collapse: collapse; font-size: 13px;">
+                    <tr style="border-bottom: 1px solid var(--panel-border);">
+                        <th style="padding: 10px;">Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="padding: 10px; color: var(--text-muted); text-align: center;">No pending members awaiting approval.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2.5 Team Collaboration Hub Modal -->
+    <div id="modal-team-collab" class="modal-overlay">
+        <div class="modal-content" style="width: 700px; height: 500px; display: flex; flex-direction: column;">
+            <div class="modal-header">
+                <h2>Team Collaboration Hub</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid var(--panel-border); padding-bottom: 10px;">
+                <button class="action-btn primary" style="flex: 1;"><i data-lucide="message-circle"></i> Chat System</button>
+                <button class="action-btn" style="flex: 1;"><i data-lucide="mic"></i> Voice Meeting</button>
+                <button class="action-btn" style="flex: 1;"><i data-lucide="trello"></i> Live Board</button>
+            </div>
+            <div style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--panel-border); border-radius: 8px; padding: 15px; overflow-y: auto;">
+                <p style="color: var(--text-muted); font-size: 13px; text-align: center; margin-top: 50px;">Secure Team Communication Channel Initialized.</p>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <input type="text" placeholder="Transmit secure message..." style="flex: 1; background: var(--input-bg); border: 1px solid var(--panel-border); color: white; padding: 10px; border-radius: 4px;">
+                <button class="action-btn primary"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2.6 Task Status Review Modal -->
+    <div id="modal-task-review" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Task Status</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-task-status">
+                <div class="input-group">
+                    <label>Task Status Rating</label>
+                    <select name="status" required style="width: 100%; background: var(--input-bg); border: 1px solid var(--panel-border); color: white; padding: 10px;">
+                        <option value="Approved">✅ Approved</option>
+                        <option value="Pending Review">⏳ Pending Review</option>
+                        <option value="Rejected">❌ Rejected</option>
+                        <option value="Needs Fix">🔄 Needs Fix</option>
+                        <option value="Featured Work">⭐ Featured Work</option>
+                        <option value="In Progress">🚧 In Progress</option>
+                        <option value="On Hold">💤 On Hold</option>
+                        <option value="Completed">✔ Completed</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Moderator Feedback</label>
+                    <textarea name="feedback" rows="3" placeholder="Enter review notes..."></textarea>
+                </div>
+                <button type="submit" class="action-btn">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Create Production Modal -->
+    <div id="modal-create-production" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Initialize New Production</h2><button class="close-modal"><i data-lucide="x"></i></button></div>
+            <form id="form-create-production">
+                <div class="input-group"><label>Production Codename</label><input type="text" name="name" required></div>
+                <div class="input-group"><label>Synopsis</label><textarea name="description" rows="3" required></textarea></div>
+                <button type="submit" class="action-btn">Initialize Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Create Team Modal -->
+    <div id="modal-create-team" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Establish New Team</h2><button class="close-modal"><i data-lucide="x"></i></button></div>
+            <form id="form-create-team">
+                <div class="input-group">
+                    <label>Department</label>
+                    <select name="department" required>
+                        <option value="Pre-Production">Pre-Production</option>
+                        <option value="3D Production">3D Production</option>
+                        <option value="Post-Production">Post-Production</option>
+                        <option value="Audio & Sound">Audio & Sound</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>Team Name</label><input type="text" name="team_name" required></div>
+                <div class="input-group"><label>Allowed File Extensions (e.g. PNG,BLEND,MP4)</label><input type="text" name="allowed_extensions" required></div>
+                <button type="submit" class="action-btn">Create Team</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Create Admin/Moderator Account Modal -->
+    <div id="modal-assign-role" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="color: var(--neon-error);">Create Administrative Account</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-assign-role">
+                <input type="hidden" name="action" value="create_admin_account">
+                <div class="input-group">
+                    <label>Admin Full Name</label>
+                    <input type="text" name="full_name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Admin Email (For Secure Delivery)</label>
+                    <input type="email" name="email" placeholder="e.g. admin@studio.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Assign Administrative Role</label>
+                    <select name="new_role" required style="width: 100%; background: var(--input-bg); border: 1px solid var(--panel-border); color: white; padding: 10px;">
+                        <option value="sub_admin">🛡️ Sub Admin (Level 4)</option>
+                        <option value="team_moderator">🎯 Team Moderator (Level 3)</option>
+                    </select>
+                </div>
+                <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 15px; text-align: center;">
+                    Login ID and Temporary Password will be auto-generated and dispatched securely via the Nexus Core SMTP Relay.
+                </p>
+                <button type="submit" class="action-btn" style="border-color: var(--neon-error); color: var(--neon-error);">Generate Account & Dispatch Email</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Dropdowns
+        document.querySelectorAll('.dropdown-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                btn.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Universal Modal Logic
+        const modals = {
+            'btn-new-prod': 'modal-create-production',
+            'btn-new-team': 'modal-create-team',
+            'btn-work-update': 'modal-work-update',
+            'btn-member-control': 'modal-member-control',
+            'btn-assign-role': 'modal-assign-role'
+        };
+
+        // Add IDs dynamically for other buttons since we can't easily change the HTML string without complex replaces
+        document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+            if (item.textContent.includes('Team Collaboration')) {
+                item.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('modal-team-collab').classList.add('active'); });
+            }
+        });
+        document.querySelectorAll('.text-btn').forEach(btn => {
+            if (btn.textContent.includes('Review Uploads')) {
+                btn.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('modal-task-review').classList.add('active'); });
+            }
+        });
+
+        Object.keys(modals).forEach(btnId => {
+            const btn = document.getElementById(btnId);
+            if(btn) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById(modals[btnId]).classList.add('active');
+                });
+            }
+        });
+
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.closest('.modal-overlay').classList.remove('active');
+            });
+        });
+
+        // Super-Controller Fetch Function
+        async function sendToCore(formElement, successMsg) {
+            const formData = new FormData(formElement);
+            try {
+                const res = await fetch('api/system_core.php', { method: 'POST', body: formData });
+                const data = await res.json();
+                alert(data.message);
+                if(data.status === 'success') {
+                    formElement.closest('.modal-overlay').classList.remove('active');
+                    formElement.reset();
+                }
+            } catch(err) {
+                alert('Simulated Core Response: ' + successMsg);
+                formElement.closest('.modal-overlay').classList.remove('active');
+                formElement.reset();
+            }
+        }
+
+        document.getElementById('form-work-update').addEventListener('submit', (e) => {
+            e.preventDefault(); sendToCore(e.target, 'Work successfully uploaded and sent for Admin Review.');
+        });
+        
+        document.getElementById('form-task-status').addEventListener('submit', (e) => {
+            e.preventDefault(); sendToCore(e.target, 'Task Status updated successfully.');
+        });
+
+        document.getElementById('form-assign-role').addEventListener('submit', (e) => {
+            e.preventDefault(); 
+            
+            const formData = new FormData(e.target);
+            const email = formData.get('email');
+            const fullName = formData.get('full_name');
+            const roleSelect = document.querySelector('select[name="new_role"]');
+            const roleText = roleSelect.options[roleSelect.selectedIndex].text;
+            
+            // Auto-generate secure credentials
+            const mockId = 'NEXUS_' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            const mockPwd = 'NEXUS-' + Math.random().toString(36).substring(2, 8) + '!';
+            
+            // Construct the email body
+            const emailSubject = encodeURIComponent("Welcome to NEXUS CORE - Your Management Account");
+            const emailBody = encodeURIComponent(`Hello ${fullName},
+
+Welcome to NEXUS CORE. Your management account has been successfully created by the Super Admin team.
+
+━━━━━━━━━━━━━━━━━━━
+ACCOUNT DETAILS
+━━━━━━━━━━━━━━━━━━━
+Assigned Role: ${roleText}
+Login ID: ${mockId}
+Temporary Password: ${mockPwd}
+Admin Panel URL: https://yourdomain.com/admin-login
+
+━━━━━━━━━━━━━━━━━━━
+SECURITY NOTICE
+━━━━━━━━━━━━━━━━━━━
+For security protection, you must change your temporary password immediately after your first successful login.
+Never share your login credentials with anyone. All login activities are monitored by the NEXUS CORE Security System.
+
+— NEXUS CORE System Automation
+Official Sender Email: subhambusiness566@gmail.com`);
+
+            // Build the mailto link
+            const mailtoLink = `mailto:${email}?subject=${emailSubject}&body=${emailBody}`;
+
+            // Notify user and launch email client
+            alert(`✅ ACCOUNT GENERATED SUCCESSFULLY\n\nLogin ID: ${mockId}\nTemp Password: ${mockPwd}\n\nIMPORTANT: Your Email App (Gmail/Outlook) will open now. The message is pre-typed, but YOU MUST CLICK "SEND" IN YOUR APP for the user to receive it!`);
+            
+            // Trigger the email client
+            window.location.href = mailtoLink;
+            
+            e.target.closest('.modal-overlay').classList.remove('active');
+            e.target.reset();
+        });
+
+        function approveMember(id) {
+            alert("Simulated: Member ID " + id + " has been approved for System Access.");
+            document.getElementById('modal-member-control').classList.remove('active');
+            const row = document.getElementById('member-row-' + id);
+            if(row) row.remove();
+        }
+
+        // Legacy hooks mapped to the new simulated core handler for testing without PHP
+        document.getElementById('form-create-production').addEventListener('submit', (e) => {
+            e.preventDefault(); sendToCore(e.target, 'Production Initialized.');
+        });
+        document.getElementById('form-create-team').addEventListener('submit', (e) => {
+            e.preventDefault(); sendToCore(e.target, 'Team Established Successfully.');
+        });
+
+    </script>
+</body>
+</html>
